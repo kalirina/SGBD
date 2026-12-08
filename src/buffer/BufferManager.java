@@ -169,18 +169,41 @@ public class BufferManager implements IBufferManager{
     void setPolicy(ReplacementPolicy policy) throws DBMSException {
         // to do
     }
-
-    void saveBuffers() throws DBMSException {
-        // to do
+    
+    @Override
+    public void saveBuffers() throws DBMSException {
+    	if (!initialized) {
+    		throw new BufferManagerException("Buffer non initialisé !");
+    	}
+    	
+    	for (var elem : frames.entrySet()) {
+    		Frame frame = elem.getValue();
+    		
+    		if (frame.dirty) {
+    			ByteBuffer data = frame.buffer.duplicate();
+    			data.clear();
+    			diskManager.WritePage(elem.getKey(), data);
+    			frame.dirty = false;
+    		}
+    	}
     }
 
-    int getPinCount(IPageId pageId) throws DBMSException {
-        // to do
-        return 0;
+    @Override
+    public int getPinCount(IPageId pageId) throws DBMSException {
+        Frame fr = frames.get(pageId);
+        if (fr == null) {
+        	throw new BufferManagerException("Page absente du buffer : " + pageId);	
+        }
+        return fr.pinCount;
     }
 
-    boolean getDirtyFlag(IPageId pageId) throws DBMSException {
-        // to do
-        return false;
+    @Override
+    public boolean getDirtyFlag(IPageId pageId) throws DBMSException {
+    	Frame fr = frames.get(pageId);
+    	if (fr == null) {
+        	throw new BufferManagerException("Page absente du buffer : " + pageId);	
+        }
+    	
+        return fr.dirty;
     }
 }

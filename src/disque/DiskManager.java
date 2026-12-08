@@ -6,6 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import page.IPageId;
+import page.PageId;
+
 public class DiskManager implements IDiskManager {
 
     private static final String CONFIG_FILE = "dm_config.txt";

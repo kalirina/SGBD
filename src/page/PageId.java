@@ -1,4 +1,4 @@
-package disque;
+package page;
 
 public class PageId implements IPageId {
 	public int pageId;

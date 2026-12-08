@@ -1,6 +1,8 @@
 package disque;
 import java.nio.ByteBuffer;
 
+import page.IPageId;
+
 /**
  * Interface defining the operations of the Disk Manager component
  * for the storage engine layer of the DBMS.

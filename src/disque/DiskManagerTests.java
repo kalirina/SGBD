@@ -2,6 +2,9 @@ package disque;
 import java.io.File;
 import java.nio.ByteBuffer;
 
+import page.IPageId;
+import page.PageId;
+
 
 public class DiskManagerTests {
 	

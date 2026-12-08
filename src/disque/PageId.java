@@ -22,4 +22,8 @@ public class PageId implements IPageId {
 		PageId other = (PageId) obj;
 		return this.pageId == other.pageId;
 	}
+
+	public int getIndex() {
+    	return pageId;
+	}
 }

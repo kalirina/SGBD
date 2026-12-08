@@ -26,4 +26,9 @@ public class PageId implements IPageId {
 	public int getIndex() {
     	return pageId;
 	}
+
+	@Override
+    public int hashCode() {
+		return Integer.hashCode(pageId);
+	}
 }

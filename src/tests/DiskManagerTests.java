@@ -1,7 +1,9 @@
-package disque;
+package tests;
 import java.io.File;
 import java.nio.ByteBuffer;
 
+import disque.DiskManager;
+import disque.DiskManagerException;
 import page.IPageId;
 import page.PageId;
 

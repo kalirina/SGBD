@@ -72,7 +72,6 @@ public class BufferManager implements IBufferManager{
 
         if (frame != null) {
             frame.pinCount++;
-            touch(pageId, frame);
             return frame.buffer;
         }
 
@@ -100,7 +99,6 @@ public class BufferManager implements IBufferManager{
         newFrame.dirty = false;
 
         frames.put(pageId, newFrame);
-        touch(pageId, newFrame);
 
         return newFrame.buffer;
     }
@@ -151,16 +149,20 @@ public class BufferManager implements IBufferManager{
             throw new BufferManagerException(
                     "Impossible de libérer une page absente du pool : " + pageId);
         }
+        
+        if (frame.pinCount <= 0) {
+            throw new BufferManagerException(
+                    "freePage appelé trop de fois : pinCount déjà à 0 pour " + pageId);
+        }
 
         if (valDirty) {
             frame.dirty = true;
         }
 
-        if (frame.pinCount <= 0) {
-            throw new BufferManagerException(
-                    "freePage appelé trop de fois : pinCount déjà à 0 pour " + pageId);
-        }
         frame.pinCount--;
+        if (frame.pinCount == 0) {
+            touch(pageId, frame);
+        }
     }
 
     @Override

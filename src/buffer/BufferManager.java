@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-import buffer.IBufferManager.ReplacementPolicy;
 import common.DBMSException;
 import disque.IDiskManager;
 import page.IPageId;
@@ -31,8 +30,7 @@ public class BufferManager implements IBufferManager{
         long lastAccess = 0;
     }
 
-    public BufferManager() {
-    }
+    public BufferManager() {}
 
     @Override
     public void init(int pageSize, int bufferCount, ReplacementPolicy policy,
@@ -140,7 +138,7 @@ public class BufferManager implements IBufferManager{
         }
         return null;
     }
-
+    
     @Override
     public void freePage(IPageId pageId, boolean valDirty) throws DBMSException {
         checkInit();
@@ -165,16 +163,18 @@ public class BufferManager implements IBufferManager{
         frame.pinCount--;
     }
 
-
-    void setPolicy(ReplacementPolicy policy) throws DBMSException {
-        // to do
+    @Override
+    public void setPolicy(ReplacementPolicy policy) throws DBMSException {
+    	checkInit();
+    	if (policy == null) {
+    		throw new BufferManagerException("La politique de remplacement ne doit pas être nulle ! (setPolicy)");
+    	}
+    	this.policy = policy;
     }
     
     @Override
     public void saveBuffers() throws DBMSException {
-    	if (!initialized) {
-    		throw new BufferManagerException("Buffer non initialisé !");
-    	}
+    	checkInit();
     	
     	for (var elem : frames.entrySet()) {
     		Frame frame = elem.getValue();
@@ -190,6 +190,7 @@ public class BufferManager implements IBufferManager{
 
     @Override
     public int getPinCount(IPageId pageId) throws DBMSException {
+    	checkInit();
         Frame fr = frames.get(pageId);
         if (fr == null) {
         	throw new BufferManagerException("Page absente du buffer : " + pageId);	
@@ -199,6 +200,7 @@ public class BufferManager implements IBufferManager{
 
     @Override
     public boolean getDirtyFlag(IPageId pageId) throws DBMSException {
+    	checkInit();
     	Frame fr = frames.get(pageId);
     	if (fr == null) {
         	throw new BufferManagerException("Page absente du buffer : " + pageId);	
